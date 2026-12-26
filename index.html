@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BI TIK Dunia</title>
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>BI TIK Dunia</h1>
+  <p>Dashboard Business Intelligence Teknologi Informasi dan Komunikasi</p>
+  <button id="install" hidden>Install aplikasi</button>
+</header>
+<main>
+  <section class="filters">
+    <label>Indikator<select id="indicator"></select></label>
+    <label>Negara utama<select id="country"></select></label>
+    <label>Pembanding<select id="compare"></select></label>
+    <label>Tahun peringkat<select id="year"></select></label>
+  </section>
+  <p id="status" role="status">Memuat data...</p>
+  <div id="content" hidden>
+    <section class="kpis" id="kpis"></section>
+    <section class="card"><h2 id="trendTitle"></h2><div id="legend"></div><div id="trend"></div></section>
+    <section class="card"><h2 id="rankTitle"></h2><div id="rank"></div></section>
+    <section class="card"><h2>Insight otomatis</h2><ul id="insight"></ul></section>
+    <section class="card">
+      <h2 id="tableTitle"></h2>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Cari negara" aria-label="Cari negara">
+        <button id="csv">Unduh CSV</button>
+      </div>
+      <div class="scroll"><table><thead><tr><th>Peringkat</th><th>Negara</th><th>Nilai</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Sumber data: <a href="https://data.worldbank.org" target="_blank" rel="noopener">World Bank Open Data</a>, World Development Indicators (CC BY 4.0). <span id="source"></span></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
