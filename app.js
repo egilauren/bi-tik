@@ -41,7 +41,7 @@ function fmtV(code, v) {
 }
 const fv = code => v => fmtV(code, v);
 
-const state = { countries: new Map(), income: new Map(), data: new Map(), meta: new Map(), tests: [], updated: '', tested: null, tab: 'ringkasan', map: null };
+const state = { countries: new Map(), iso2: new Map(), income: new Map(), data: new Map(), meta: new Map(), tests: [], updated: '', tested: null, tab: 'ringkasan', map: null };
 
 /* ---------- Extract ---------- */
 async function getAll(url, label) {
@@ -86,8 +86,9 @@ async function loadMap() {
 function transform(code, rows, meta) {
   const series = new Map(), count = new Map();
   for (const r of rows) {
-    const iso = r.countryiso3code;
     if (r.value == null) continue;
+    // Beberapa agregat (misalnya kelompok pendapatan) dikirim tanpa kode 3 huruf, jadi dicocokkan dari kode 2 hurufnya
+    const iso = r.countryiso3code || state.iso2.get(r.country?.id) || r.country?.id;
     const isCountry = state.countries.has(iso);
     if (!isCountry && !(iso in AGG)) continue;
     const year = Number(r.date);
@@ -113,6 +114,7 @@ async function loadOne(i, end) {
 async function load() {
   const c = await getAll(`${API}/country?format=json&per_page=400`, 'World Bank: daftar negara');
   for (const x of c.rows) {
+    if (x.iso2Code) state.iso2.set(x.iso2Code, x.id);
     if (x.region.id === 'NA') continue;
     state.countries.set(x.id, x.name);
     if (x.incomeLevel?.id in INCOME) state.income.set(x.id, x.incomeLevel.id);
