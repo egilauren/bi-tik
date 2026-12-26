@@ -29,8 +29,12 @@
   <div class="tabbar">
     <nav class="wrap tabs" id="tabs">
       <button data-tab="ringkasan" class="active">Ringkasan</button>
-      <button data-tab="indikator">Eksplorasi Indikator</button>
+      <button data-tab="indikator">Eksplorasi</button>
+      <button data-tab="peta">Peta Dunia</button>
       <button data-tab="asean">ASEAN</button>
+      <button data-tab="pendapatan">Kelompok Pendapatan</button>
+      <button data-tab="korelasi">Korelasi</button>
+      <button data-tab="proyeksi">Proyeksi</button>
       <button data-tab="peringkat">Peringkat &amp; Data</button>
       <button data-tab="sumber">Sumber &amp; Uji Akses</button>
       <button data-tab="tentang">Tentang</button>
@@ -83,6 +87,14 @@
     </div>
   </section>
 
+  <section id="peta" class="tab">
+    <div class="controls">
+      <label>Indikator<select id="mpInd"></select></label>
+      <label>Tahun<select id="mpYear"></select></label>
+    </div>
+    <div class="card" id="cardMap"></div>
+  </section>
+
   <section id="asean" class="tab">
     <div class="controls">
       <label>Indikator<select id="asInd"></select></label>
@@ -93,6 +105,40 @@
       <div class="card" id="cardAsBar"></div>
       <div class="card" id="cardAsTrend"></div>
     </div>
+  </section>
+
+  <section id="pendapatan" class="tab">
+    <div class="controls">
+      <label>Indikator<select id="inInd"></select></label>
+    </div>
+    <div class="strip" id="inKpi"></div>
+    <div class="card" id="cardInTrend"></div>
+    <div class="grid2">
+      <div class="card" id="cardInBar"></div>
+      <div class="card"><h3>Insight otomatis</h3><ul id="inInsight"></ul></div>
+    </div>
+  </section>
+
+  <section id="korelasi" class="tab">
+    <div class="controls">
+      <label>Indikator sumbu X<select id="coX"></select></label>
+      <label>Indikator sumbu Y<select id="coY"></select></label>
+      <label>Tahun<select id="coYear"></select></label>
+      <label class="check"><input type="checkbox" id="coLog" checked> Skala log untuk angka besar (US$, jumlah)</label>
+    </div>
+    <div class="strip" id="coKpi"></div>
+    <div class="card" id="cardCo"></div>
+    <div class="card"><h3>Interpretasi</h3><ul id="coInsight"></ul></div>
+  </section>
+
+  <section id="proyeksi" class="tab">
+    <div class="controls">
+      <label>Indikator<select id="prInd"></select></label>
+      <label>Negara<select id="prCountry"></select></label>
+    </div>
+    <div class="strip" id="prKpi"></div>
+    <div class="card" id="cardPr"></div>
+    <div class="card"><h3>Catatan proyeksi</h3><ul id="prInsight"></ul></div>
   </section>
 
   <section id="peringkat" class="tab">
@@ -108,7 +154,7 @@
         <input id="pkSearch" type="search" placeholder="Cari negara" aria-label="Cari negara">
         <button id="pkCsv">Unduh CSV</button>
       </div>
-      <div class="scroll tall"><table><thead><tr><th>Peringkat</th><th>Negara</th><th>Kode</th><th class="num">Nilai</th></tr></thead><tbody id="pkRows"></tbody></table></div>
+      <div class="scroll tall"><table><thead><tr><th>Peringkat</th><th>Negara</th><th>Kode</th><th>Kelompok pendapatan</th><th class="num">Nilai</th></tr></thead><tbody id="pkRows"></tbody></table></div>
     </div>
   </section>
 
@@ -135,14 +181,23 @@
   <section id="tentang" class="tab">
     <div class="card prose">
       <h3>Tentang aplikasi</h3>
-      <p>BI TIK Dunia adalah dashboard Business Intelligence yang memantau perkembangan Teknologi Informasi dan Komunikasi (TIK) antarnegara melalui 15 indikator dalam tiga kategori: Akses &amp; Infrastruktur, Ekonomi Digital, serta Inovasi &amp; Riset, dengan fokus pada posisi Indonesia di dunia dan di ASEAN.</p>
+      <p>BI TIK Dunia adalah dashboard Business Intelligence yang memantau perkembangan Teknologi Informasi dan Komunikasi (TIK) di 217 negara melalui 15 indikator dalam tiga kategori: Akses &amp; Infrastruktur, Ekonomi Digital, serta Inovasi &amp; Riset, dengan fokus pada posisi Indonesia di dunia dan di ASEAN.</p>
       <h3>Alur Business Intelligence</h3>
       <ol>
         <li><b>Extract</b>: data diambil langsung dari World Bank Indicators API setiap aplikasi dibuka.</li>
         <li><b>Transform</b>: agregat wilayah dan nilai kosong dibuang, lalu data dikelompokkan per indikator, negara, dan tahun.</li>
         <li><b>Load</b>: data disimpan di memori browser dan cache Service Worker agar tetap bisa dibuka offline.</li>
-        <li><b>Visualize</b>: KPI, grafik tren, peringkat, perbandingan ASEAN, tabel, dan insight otomatis.</li>
+        <li><b>Visualize</b>: KPI, grafik tren, peta dunia, peringkat, perbandingan ASEAN dan kelompok pendapatan, tabel, dan insight otomatis.</li>
+        <li><b>Analyze</b>: korelasi antarindikator dan proyeksi tren sederhana.</li>
       </ol>
+      <h3>Metode analisis</h3>
+      <ul>
+        <li><b>Peringkat</b>: negara dengan nilai yang sama mendapat peringkat yang sama (misalnya 1, 1, 1, 4).</li>
+        <li><b>Korelasi</b>: koefisien Pearson (r) antara dua indikator pada tahun yang sama, dengan garis tren regresi linear. Untuk angka besar (US$ dan jumlah) dapat memakai skala log. Korelasi tidak berarti sebab-akibat.</li>
+        <li><b>Proyeksi</b>: regresi linear kuadrat terkecil dari maksimal 10 data tahunan terakhir, diproyeksikan 3 tahun. Nilai persentase dibatasi 0–100%. Ini perkiraan statistik, bukan data resmi.</li>
+        <li><b>Kelompok pendapatan</b>: klasifikasi dan nilai agregat resmi World Bank (pendapatan tinggi, menengah atas, menengah bawah, rendah).</li>
+        <li><b>Peta</b>: warna dibagi menjadi 5 kelas berdasarkan kuantil nilai negara pada tahun terpilih.</li>
+      </ul>
       <h3>Catatan data</h3>
       <ul>
         <li>Tahun peringkat bawaan adalah tahun terbaru yang datanya mencakup minimal 70% dari jumlah negara terbanyak, karena data tahun terakhir biasanya belum lengkap.</li>
@@ -154,7 +209,7 @@
       <h3>Teknologi</h3>
       <p>HTML, CSS, JavaScript tanpa library, Progressive Web App (manifest dan Service Worker), di-hosting di GitHub Pages.</p>
       <h3>Lisensi data</h3>
-      <p>World Bank Open Data, World Development Indicators, lisensi CC BY 4.0.</p>
+      <p>World Bank Open Data, World Development Indicators, lisensi CC BY 4.0. Batas negara pada peta dari Natural Earth (domain publik) melalui paket world-atlas.</p>
     </div>
   </section>
 </main>

@@ -1,6 +1,6 @@
-:root{--bg:#f3f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--a:#2563eb;--b:#ea580c;--c:#15803d;--top:#0b2a55;--top2:#0e3570;--okbg:#dcfce7;--ok:#166534;--errbg:#fee2e2;--err:#991b1b}
-[data-theme=dark]{--bg:#0b1220;--card:#111a2e;--text:#e2e8f0;--muted:#94a3b8;--line:#22304d;--a:#60a5fa;--b:#fb923c;--c:#4ade80;--top:#081a36;--top2:#0b2447;--okbg:#14532d;--ok:#bbf7d0;--errbg:#7f1d1d;--err:#fecaca}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--card:#111a2e;--text:#e2e8f0;--muted:#94a3b8;--line:#22304d;--a:#60a5fa;--b:#fb923c;--c:#4ade80;--top:#081a36;--top2:#0b2447;--okbg:#14532d;--ok:#bbf7d0;--errbg:#7f1d1d;--err:#fecaca}}
+:root{--bg:#f3f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--a:#2563eb;--b:#ea580c;--c:#15803d;--top:#0b2a55;--top2:#0e3570;--nodata:#e2e8f0;--okbg:#dcfce7;--ok:#166534;--errbg:#fee2e2;--err:#991b1b}
+[data-theme=dark]{--nodata:#334155;--bg:#0b1220;--card:#111a2e;--text:#e2e8f0;--muted:#94a3b8;--line:#22304d;--a:#60a5fa;--b:#fb923c;--c:#4ade80;--top:#081a36;--top2:#0b2447;--okbg:#14532d;--ok:#bbf7d0;--errbg:#7f1d1d;--err:#fecaca}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--nodata:#334155;--bg:#0b1220;--card:#111a2e;--text:#e2e8f0;--muted:#94a3b8;--line:#22304d;--a:#60a5fa;--b:#fb923c;--c:#4ade80;--top:#081a36;--top2:#0b2447;--okbg:#14532d;--ok:#bbf7d0;--errbg:#7f1d1d;--err:#fecaca}}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
 a{color:var(--a)}
@@ -74,3 +74,16 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:24px}
 }
 h4.cat{margin:4px 0 8px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .muted{color:var(--muted)}
+.badge.alt{border-color:var(--b);color:var(--b)}
+label.check{flex-direction:row;align-items:center;gap:8px;align-self:end;padding-bottom:10px}
+label.check input{width:auto}
+svg.chart text.axis{font-size:12px;font-weight:600}
+svg.chart text.lbl{fill:var(--b);font-weight:700;font-size:13px}
+.legend i.dash{background:none;border-top:2px dashed var(--muted);border-radius:0;height:0;width:16px;vertical-align:3px}
+svg.map{width:100%;height:auto;display:block}
+svg.map path,svg.map circle{stroke:var(--card);stroke-width:.5;cursor:pointer}
+svg.map path:hover,svg.map circle:hover{opacity:.75}
+svg.map .home{stroke:var(--b);stroke-width:2}
+.maplegend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;margin-top:10px;color:var(--muted)}
+.maplegend i{display:inline-block;width:14px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.pick{margin-top:12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:.9rem;line-height:1.5}
