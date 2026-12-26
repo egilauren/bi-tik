@@ -3,44 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BI TIK Dunia</title>
-<meta name="theme-color" content="#1d4ed8">
+<title>BI TIK Dunia Dashboard</title>
+<meta name="theme-color" content="#0b2a55">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>BI TIK Dunia</h1>
-  <p>Dashboard Business Intelligence Teknologi Informasi dan Komunikasi</p>
-  <button id="install" hidden>Install aplikasi</button>
-</header>
-<main>
-  <section class="filters">
-    <label>Indikator<select id="indicator"></select></label>
-    <label>Negara utama<select id="country"></select></label>
-    <label>Pembanding<select id="compare"></select></label>
-    <label>Tahun peringkat<select id="year"></select></label>
-  </section>
-  <p id="status" role="status">Memuat data...</p>
-  <div id="content" hidden>
-    <section class="kpis" id="kpis"></section>
-    <section class="card"><h2 id="trendTitle"></h2><div id="legend"></div><div id="trend"></div></section>
-    <section class="card"><h2 id="rankTitle"></h2><div id="rank"></div></section>
-    <section class="card"><h2>Insight otomatis</h2><ul id="insight"></ul></section>
-    <section class="card">
-      <h2 id="tableTitle"></h2>
-      <div class="tools">
-        <input id="search" type="search" placeholder="Cari negara" aria-label="Cari negara">
-        <button id="csv">Unduh CSV</button>
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand">
+      <img src="icon-192.png" alt="" width="42" height="42">
+      <div>
+        <b>BI TIK Dunia</b> <span>Dashboard</span>
+        <small id="subtitle">Konektivitas digital antarnegara · memuat data...</small>
       </div>
-      <div class="scroll"><table><thead><tr><th>Peringkat</th><th>Negara</th><th>Nilai</th></tr></thead><tbody id="rows"></tbody></table></div>
-    </section>
+    </div>
+    <div class="actions">
+      <span id="online" class="pill">Online</span>
+      <button id="install" class="btn-top" hidden>Install</button>
+      <button id="theme" class="btn-top">Tema</button>
+    </div>
   </div>
+  <div class="tabbar">
+    <nav class="wrap tabs" id="tabs">
+      <button data-tab="ringkasan" class="active">Ringkasan</button>
+      <button data-tab="indikator">Eksplorasi Indikator</button>
+      <button data-tab="asean">ASEAN</button>
+      <button data-tab="peringkat">Peringkat &amp; Data</button>
+      <button data-tab="sumber">Sumber &amp; Uji Akses</button>
+      <button data-tab="tentang">Tentang</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p id="status" role="status">Memuat data dari World Bank API...</p>
+
+  <section id="ringkasan" class="tab active">
+    <div class="hero">
+      <svg class="hero-art" viewBox="0 0 400 200" aria-hidden="true">
+        <g stroke="#fff" stroke-width="1.2" fill="none">
+          <path d="M40 150 120 90 200 120 280 50 360 80"/><path d="M120 90 160 30 280 50"/><path d="M200 120 250 170 360 80"/><path d="M40 150 90 190 250 170"/>
+        </g>
+        <g fill="#fff"><circle cx="40" cy="150" r="5"/><circle cx="120" cy="90" r="6"/><circle cx="200" cy="120" r="5"/><circle cx="280" cy="50" r="7"/><circle cx="360" cy="80" r="5"/><circle cx="160" cy="30" r="4"/><circle cx="250" cy="170" r="5"/><circle cx="90" cy="190" r="4"/></g>
+      </svg>
+      <div>
+        <small>BI TIK DUNIA · RINGKASAN INDONESIA</small>
+        <h2 id="heroTitle">Memuat data...</h2>
+        <p id="heroText"></p>
+      </div>
+    </div>
+    <div id="strip"></div>
+    <div class="card">
+      <h3>Profil TIK Indonesia</h3>
+      <p class="sub">Nilai terbaru tiap indikator, peringkat di dunia dan di ASEAN, serta rata-rata dunia pada tahun yang sama<span class="badge">resmi</span></p>
+      <p class="src">Sumber: World Bank WDI · peringkat dihitung dari negara yang punya data pada tahun tersebut</p>
+      <div class="scroll tall"><table><thead><tr><th>Kategori</th><th>Indikator</th><th class="num">Indonesia</th><th class="num">Tahun</th><th class="num">Peringkat dunia</th><th class="num">Peringkat ASEAN</th><th class="num">Rata-rata dunia</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
+    </div>
+    <div class="grid2">
+      <div class="card" id="cardIdnTrend"></div>
+      <div class="card" id="cardAseanNet"></div>
+    </div>
+  </section>
+
+  <section id="indikator" class="tab">
+    <div class="controls">
+      <label>Indikator<select id="exInd"></select></label>
+      <label>Negara utama<select id="exCountry"></select></label>
+      <label>Pembanding<select id="exCompare"></select></label>
+      <label>Tahun peringkat<select id="exYear"></select></label>
+    </div>
+    <div class="strip" id="exKpi"></div>
+    <div class="card" id="cardExTrend"></div>
+    <div class="grid2">
+      <div class="card" id="cardExTop"></div>
+      <div class="card"><h3>Insight otomatis</h3><ul id="exInsight"></ul></div>
+    </div>
+  </section>
+
+  <section id="asean" class="tab">
+    <div class="controls">
+      <label>Indikator<select id="asInd"></select></label>
+      <label>Tahun<select id="asYear"></select></label>
+    </div>
+    <div class="strip" id="asKpi"></div>
+    <div class="grid2">
+      <div class="card" id="cardAsBar"></div>
+      <div class="card" id="cardAsTrend"></div>
+    </div>
+  </section>
+
+  <section id="peringkat" class="tab">
+    <div class="controls">
+      <label>Indikator<select id="pkInd"></select></label>
+      <label>Tahun<select id="pkYear"></select></label>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><h3 id="pkTitle"></h3><p class="src" id="pkSrc"></p></div>
+      </div>
+      <div class="tools">
+        <input id="pkSearch" type="search" placeholder="Cari negara" aria-label="Cari negara">
+        <button id="pkCsv">Unduh CSV</button>
+      </div>
+      <div class="scroll tall"><table><thead><tr><th>Peringkat</th><th>Negara</th><th>Kode</th><th class="num">Nilai</th></tr></thead><tbody id="pkRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="sumber" class="tab">
+    <div class="card">
+      <h3>Hasil uji akses sumber data</h3>
+      <p class="sub" id="testTime"></p>
+      <div class="scroll"><table><thead><tr><th>Status</th><th>Sumber</th><th>Catatan</th></tr></thead><tbody id="testRows"></tbody></table></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Metadata indikator</h3>
+        <p class="sub">Nama asli dan organisasi sumber, dibaca dari API metadata World Bank</p>
+        <div class="scroll"><table><thead><tr><th>Kode</th><th>Nama (World Bank)</th><th>Organisasi sumber</th></tr></thead><tbody id="metaRows"></tbody></table></div>
+      </div>
+      <div class="card">
+        <h3>Unduh dataset</h3>
+        <p class="sub">Seluruh negara dan tahun yang sudah dimuat, untuk analisis lanjutan</p>
+        <div id="downloads" class="downloads"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tentang" class="tab">
+    <div class="card prose">
+      <h3>Tentang aplikasi</h3>
+      <p>BI TIK Dunia adalah dashboard Business Intelligence yang memantau perkembangan Teknologi Informasi dan Komunikasi (TIK) antarnegara melalui 15 indikator dalam tiga kategori: Akses &amp; Infrastruktur, Ekonomi Digital, serta Inovasi &amp; Riset, dengan fokus pada posisi Indonesia di dunia dan di ASEAN.</p>
+      <h3>Alur Business Intelligence</h3>
+      <ol>
+        <li><b>Extract</b>: data diambil langsung dari World Bank Indicators API setiap aplikasi dibuka.</li>
+        <li><b>Transform</b>: agregat wilayah dan nilai kosong dibuang, lalu data dikelompokkan per indikator, negara, dan tahun.</li>
+        <li><b>Load</b>: data disimpan di memori browser dan cache Service Worker agar tetap bisa dibuka offline.</li>
+        <li><b>Visualize</b>: KPI, grafik tren, peringkat, perbandingan ASEAN, tabel, dan insight otomatis.</li>
+      </ol>
+      <h3>Catatan data</h3>
+      <ul>
+        <li>Tahun peringkat bawaan adalah tahun terbaru yang datanya mencakup minimal 70% dari jumlah negara terbanyak, karena data tahun terakhir biasanya belum lengkap.</li>
+        <li>Rata-rata negara adalah rata-rata sederhana, tanpa bobot jumlah penduduk.</li>
+        <li>Langganan seluler dihitung per kartu SIM, sehingga nilainya bisa lebih dari 100 per 100 orang.</li>
+        <li>Angka besar diringkas: rb = ribu, jt = juta, M = miliar, T = triliun. Nilai US$ memakai harga berlaku.</li>
+        <li>Rata-rata dunia diambil dari agregat resmi World Bank (kode WLD), bukan dihitung ulang.</li>
+      </ul>
+      <h3>Teknologi</h3>
+      <p>HTML, CSS, JavaScript tanpa library, Progressive Web App (manifest dan Service Worker), di-hosting di GitHub Pages.</p>
+      <h3>Lisensi data</h3>
+      <p>World Bank Open Data, World Development Indicators, lisensi CC BY 4.0.</p>
+    </div>
+  </section>
 </main>
-<footer>
-  <p>Sumber data: <a href="https://data.worldbank.org" target="_blank" rel="noopener">World Bank Open Data</a>, World Development Indicators (CC BY 4.0). <span id="source"></span></p>
+
+<footer class="wrap">
+  <p>Sumber data: <a href="https://data.worldbank.org" target="_blank" rel="noopener">World Bank Open Data</a>, World Development Indicators (CC BY 4.0). <span id="updated"></span></p>
 </footer>
 <script src="app.js"></script>
 </body>

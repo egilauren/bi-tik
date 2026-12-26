@@ -1,35 +1,50 @@
-# BI TIK Dunia
+# BI TIK Dunia Dashboard
 
-Dashboard Business Intelligence (PWA) tentang Teknologi Informasi dan Komunikasi antarnegara.
+Dashboard Business Intelligence (PWA) tentang perkembangan Teknologi Informasi dan Komunikasi (TIK) antarnegara, dengan fokus pada posisi Indonesia di dunia dan di ASEAN.
 
-**Aplikasi live:** https://USERNAME.github.io/bi-tik/
+**Aplikasi live:** https://egilauren.github.io/bi-tik/
 
-## Fitur
-- 6 indikator TIK, data tahunan sejak 2000
-- KPI, peringkat negara, tren, dan perbandingan dua negara
-- Insight otomatis, pencarian, unduh CSV
-- Bisa di-install di HP dan desktop; data yang sudah dibuka tersimpan untuk mode offline
+## Menu
+| Tab | Isi |
+|---|---|
+| Ringkasan | Banner, KPI Indonesia per kategori, tabel Profil TIK Indonesia (peringkat dunia dan ASEAN), tren Indonesia vs dunia, perbandingan ASEAN |
+| Eksplorasi Indikator | Pilih indikator, negara, pembanding, dan tahun; KPI, tren, 10 teratas, insight otomatis |
+| ASEAN | Peringkat dan tren negara ASEAN |
+| Peringkat & Data | Tabel seluruh negara, pencarian, unduh CSV |
+| Sumber & Uji Akses | Hasil uji akses API secara langsung, metadata indikator, unduh dataset |
+| Tentang | Alur BI, catatan data, teknologi, lisensi |
+
+Setiap grafik punya tombol **Tabel** untuk melihat angka di baliknya. Tersedia tema terang/gelap, status online/offline, dan bisa di-install di HP maupun desktop.
 
 ## Sumber data
-[World Bank Open Data](https://data.worldbank.org), World Development Indicators, lisensi CC BY 4.0.
-Data diambil langsung dari World Bank Indicators API saat aplikasi dibuka.
+[World Bank Open Data](https://data.worldbank.org), World Development Indicators, lisensi CC BY 4.0. Data diambil langsung dari World Bank Indicators API saat aplikasi dibuka.
 
-| Indikator | Kode |
-|---|---|
-| Pengguna internet (% penduduk) | IT.NET.USER.ZS |
-| Broadband tetap (per 100 orang) | IT.NET.BBND.P2 |
-| Langganan seluler (per 100 orang) | IT.CEL.SETS.P2 |
-| Server internet aman (per 1 juta orang) | IT.NET.SECR.P6 |
-| Ekspor jasa TIK (% ekspor jasa) | BX.GSR.CCIS.ZS |
-| Ekspor barang TIK (% ekspor barang) | TX.VAL.ICTG.ZS.UN |
+| Kategori | Indikator | Kode |
+|---|---|---|
+| Akses & Infrastruktur | Pengguna internet (% penduduk) | IT.NET.USER.ZS |
+| Akses & Infrastruktur | Langganan broadband tetap (per 100 orang) | IT.NET.BBND.P2 |
+| Akses & Infrastruktur | Langganan seluler (per 100 orang) | IT.CEL.SETS.P2 |
+| Akses & Infrastruktur | Langganan telepon tetap (per 100 orang) | IT.MLT.MAIN.P2 |
+| Akses & Infrastruktur | Server internet aman (per 1 juta orang) | IT.NET.SECR.P6 |
+| Akses & Infrastruktur | Akses listrik (% penduduk) | EG.ELC.ACCS.ZS |
+| Ekonomi Digital | Ekspor jasa TIK (% ekspor jasa) | BX.GSR.CCIS.ZS |
+| Ekonomi Digital | Ekspor jasa TIK (US$) | BX.GSR.CCIS.CD |
+| Ekonomi Digital | Ekspor barang TIK (% ekspor barang) | TX.VAL.ICTG.ZS.UN |
+| Ekonomi Digital | Impor barang TIK (% impor barang) | TM.VAL.ICTG.ZS.UN |
+| Ekonomi Digital | Ekspor teknologi tinggi (% ekspor manufaktur) | TX.VAL.TECH.MF.ZS |
+| Ekonomi Digital | Ekspor teknologi tinggi (US$) | TX.VAL.TECH.CD |
+| Inovasi & Riset | Belanja riset dan pengembangan (% PDB) | GB.XPD.RSDV.GD.ZS |
+| Inovasi & Riset | Artikel jurnal ilmiah dan teknis | IP.JRN.ARTC.SC |
+| Inovasi & Riset | Permohonan paten oleh penduduk | IP.PAT.RESD |
 
 ## Alur BI
-1. Extract: data diambil dari API
-2. Transform: agregat wilayah dan nilai kosong dibuang, data dikelompokkan per negara dan tahun
-3. Visualize: KPI, grafik, tabel, dan insight
+1. **Extract**: data diambil dari World Bank Indicators API
+2. **Transform**: agregat wilayah dan nilai kosong dibuang, data dikelompokkan per indikator, negara, dan tahun
+3. **Load**: data disimpan di memori browser dan cache Service Worker
+4. **Visualize**: KPI, grafik, tabel, dan insight otomatis
 
 ## Teknologi
-HTML, CSS, JavaScript (tanpa library), Service Worker, GitHub Pages.
+HTML, CSS, JavaScript tanpa library, Service Worker, GitHub Pages.
 
 ## Menjalankan di lokal
     python -m http.server 8000

@@ -1,5 +1,5 @@
 // Network-first: data selalu terbaru saat online, salinan cache dipakai saat offline.
-const CACHE = 'bi-tik-v1';
+const CACHE = 'bi-tik-v3';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
